@@ -33,4 +33,16 @@ public class TicketService {
         }
         return null;
     }
+
+    public Ticket updateTicket(Long id, Ticket updatedData) {
+        Ticket ticket = findById(id);
+
+        ticket.setTitle(updatedData.getTitle());
+        ticket.setDescription(updatedData.getDescription());
+        ticket.setRequester(updatedData.getRequester());
+        ticket.setPriority(updatedData.getPriority());
+        ticket.setStatus(updatedData.getStatus());
+
+        return ticket;
+    }
 }

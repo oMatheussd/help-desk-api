@@ -33,4 +33,9 @@ public class TicketController {
         Ticket newTicket = ticketService.addTicket(ticket);
         return ResponseEntity.status(201).body(newTicket);
     }
+
+    @PutMapping("/tickets/{id}")
+    public ResponseEntity<Ticket> updateTicket(@Valid @PathVariable Long id, @RequestBody Ticket ticket) {
+        return ResponseEntity.ok(ticketService.updateTicket(id, ticket));
+    }
 }
