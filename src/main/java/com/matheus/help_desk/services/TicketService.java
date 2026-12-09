@@ -45,4 +45,9 @@ public class TicketService {
 
         return ticket;
     }
+
+    public void deleteTicket(Long id) {
+        Ticket ticket = findById(id);
+        tickets.remove(ticket);
+    }
 }

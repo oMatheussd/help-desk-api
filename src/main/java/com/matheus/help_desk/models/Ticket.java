@@ -15,7 +15,7 @@ public class Ticket {
     private String requester;
 
     private TicketPriority priority;
-    private TicketStatus status;
+    private TicketStatus status = TicketStatus.OPEN;
 
     public Ticket() {
     }
@@ -25,7 +25,6 @@ public class Ticket {
         this.description = description;
         this.requester = requester;
         this.priority = priority;
-        this.status = TicketStatus.OPEN;
     }
 
     public Long getId() {
