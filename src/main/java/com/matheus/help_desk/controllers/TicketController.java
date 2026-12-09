@@ -4,9 +4,9 @@ import com.matheus.help_desk.models.Ticket;
 import com.matheus.help_desk.services.TicketService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 public class TicketController {
@@ -15,6 +15,17 @@ public class TicketController {
 
     public TicketController(TicketService ticketService) {
         this.ticketService = ticketService;
+    }
+
+    @GetMapping("/tickets")
+    public ResponseEntity<List<Ticket>> listTickets() {
+        return ResponseEntity.ok(ticketService.listTickets());
+    }
+
+    @GetMapping("/tickets/{id}")
+    public ResponseEntity<Ticket> findById(@PathVariable Long id) {
+        Ticket ticket = ticketService.findById(id);
+        return ResponseEntity.ok().body(ticket);
     }
 
     @PostMapping("/tickets")

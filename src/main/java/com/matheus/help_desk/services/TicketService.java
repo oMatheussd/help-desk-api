@@ -20,4 +20,17 @@ public class TicketService {
 
         return ticket;
     }
+
+    public List<Ticket> listTickets() {
+        return tickets;
+    }
+
+    public Ticket findById(Long id) {
+        for (Ticket ticket : tickets) {
+            if (id.equals(ticket.getId())) {
+                return ticket;
+            }
+        }
+        return null;
+    }
 }
