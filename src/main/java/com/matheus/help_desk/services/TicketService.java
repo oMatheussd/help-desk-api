@@ -1,10 +1,13 @@
 package com.matheus.help_desk.services;
 
+import com.matheus.help_desk.enums.TicketPriority;
+import com.matheus.help_desk.enums.TicketStatus;
 import com.matheus.help_desk.models.Ticket;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 @Service
 public class TicketService {
@@ -21,8 +24,19 @@ public class TicketService {
         return ticket;
     }
 
-    public List<Ticket> listTickets() {
-        return tickets;
+    public List<Ticket> listTickets(TicketStatus status, TicketPriority priority) {
+        Stream<Ticket> stream = tickets.stream();
+
+        if (status != null) {
+            stream = stream.filter(ticket -> ticket.getStatus() == status);
+        }
+
+        if (priority != null) {
+
+            stream = stream.filter(ticket -> ticket.getPriority() == priority);
+        }
+
+        return stream.toList();
     }
 
     public Ticket findById(Long id) {

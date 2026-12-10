@@ -1,5 +1,7 @@
 package com.matheus.help_desk.controllers;
 
+import com.matheus.help_desk.enums.TicketPriority;
+import com.matheus.help_desk.enums.TicketStatus;
 import com.matheus.help_desk.models.Ticket;
 import com.matheus.help_desk.services.TicketService;
 import jakarta.validation.Valid;
@@ -18,8 +20,11 @@ public class TicketController {
     }
 
     @GetMapping("/tickets")
-    public ResponseEntity<List<Ticket>> listTickets() {
-        return ResponseEntity.ok(ticketService.listTickets());
+    public ResponseEntity<List<Ticket>> listTickets(
+            @RequestParam(name = "status", required = false)TicketStatus status,
+            @RequestParam(name = "priority", required = false)TicketPriority priority) {
+
+        return ResponseEntity.ok(ticketService.listTickets(status, priority));
     }
 
     @GetMapping("/tickets/{id}")
@@ -35,7 +40,7 @@ public class TicketController {
     }
 
     @PutMapping("/tickets/{id}")
-    public ResponseEntity<Ticket> updateTicket(@Valid @PathVariable Long id, @RequestBody Ticket ticket) {
+    public ResponseEntity<Ticket> updateTicket(@PathVariable Long id, @Valid @RequestBody Ticket ticket) {
         return ResponseEntity.ok(ticketService.updateTicket(id, ticket));
     }
 
