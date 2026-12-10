@@ -2,6 +2,7 @@ package com.matheus.help_desk.services;
 
 import com.matheus.help_desk.enums.TicketPriority;
 import com.matheus.help_desk.enums.TicketStatus;
+import com.matheus.help_desk.exceptions.TicketNotFoundException;
 import com.matheus.help_desk.models.Ticket;
 import org.springframework.stereotype.Service;
 
@@ -27,6 +28,8 @@ public class TicketService {
     public List<Ticket> listTickets(TicketStatus status, TicketPriority priority) {
         Stream<Ticket> stream = tickets.stream();
 
+        stream = stream.filter(ticket -> !ticket.isDeleted());
+
         if (status != null) {
             stream = stream.filter(ticket -> ticket.getStatus() == status);
         }
@@ -41,11 +44,11 @@ public class TicketService {
 
     public Ticket findById(Long id) {
         for (Ticket ticket : tickets) {
-            if (id.equals(ticket.getId())) {
+            if (id.equals(ticket.getId()) && !ticket.isDeleted()) {
                 return ticket;
             }
         }
-        return null;
+        throw  new TicketNotFoundException("Ticket não encontrado.");
     }
 
     public Ticket updateTicket(Long id, Ticket updatedData) {
@@ -62,6 +65,6 @@ public class TicketService {
 
     public void deleteTicket(Long id) {
         Ticket ticket = findById(id);
-        tickets.remove(ticket);
+        ticket.setDeleted(true);
     }
 }

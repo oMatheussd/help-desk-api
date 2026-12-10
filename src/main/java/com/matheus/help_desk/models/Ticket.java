@@ -13,6 +13,7 @@ public class Ticket {
     private String description;
     @NotBlank
     private String requester;
+    private boolean deleted = false;
 
     private TicketPriority priority;
     private TicketStatus status = TicketStatus.OPEN;
@@ -73,5 +74,13 @@ public class Ticket {
 
     public void setStatus(TicketStatus status) {
         this.status = status;
+    }
+
+    public boolean isDeleted() {
+        return deleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
     }
 }
